@@ -4,6 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 import Faq from "@/components/Faq";
 import Icon from "@/components/Icon";
 import { FAQS, PLANS } from "@/lib/data";
+import { PAYMENTS_CTA, PAYMENTS_ENABLED, PAYMENTS_NOTE } from "@/lib/config";
 
 export const metadata = {
   title: "Pricing — one-time payment, lifetime access | Vaani AI",
@@ -48,6 +49,14 @@ export default function PricingPage() {
             </p>
           </div>
 
+          {!PAYMENTS_ENABLED && (
+            <p className="small center" style={{ marginBottom: 18 }}>
+              <span className="pill" style={{ height: 28, fontSize: 12 }}>
+                <Icon name="info" size={12} /> {PAYMENTS_NOTE}
+              </span>
+            </p>
+          )}
+
           <div className="grid g-4">
             {PLANS.map((p) => (
               <div className={`plan ${p.popular ? "featured" : ""}`} key={p.id}>
@@ -79,13 +88,24 @@ export default function PricingPage() {
                     </li>
                   ))}
                 </ul>
-                <Link
-                  href={`/signup?plan=${p.id}`}
-                  className={`btn ${p.popular ? "btn-primary" : ""} btn-block`}
-                  style={{ marginTop: "auto" }}
-                >
-                  {p.name} chuniye
-                </Link>
+                {PAYMENTS_ENABLED ? (
+                  <Link
+                    href={`/signup?plan=${p.id}`}
+                    className={`btn ${p.popular ? "btn-primary" : ""} btn-block`}
+                    style={{ marginTop: "auto" }}
+                  >
+                    {p.name} chuniye
+                  </Link>
+                ) : (
+                  <button
+                    className="btn btn-block"
+                    style={{ marginTop: "auto" }}
+                    disabled
+                    title={PAYMENTS_NOTE}
+                  >
+                    <Icon name="clock" size={14} /> {PAYMENTS_CTA}
+                  </button>
+                )}
               </div>
             ))}
           </div>

@@ -1616,6 +1616,7 @@ input[type="range"]::-moz-range-thumb {
 }
 
 @media (max-width: 640px) {
+  .topbar-action { display: none; }
   .wrap { padding: 0 18px; }
   .g-4 { grid-template-columns: minmax(0, 1fr); }
   .footer-grid { grid-template-columns: minmax(0, 1fr); }

@@ -106,7 +106,7 @@ export default function AppShell({ title, subtitle, children, action }) {
             <span className="pill pill-green" style={{ height: 26, fontSize: 11.5 }}>
               <span className="dot" /> Live
             </span>
-            {action}
+            <span className="topbar-action">{action}</span>
             <div className="avatar" title={user.name}>{initials || "SR"}</div>
           </div>
         </header>

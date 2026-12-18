@@ -4,6 +4,7 @@ import { useState } from "react";
 import AppShell from "@/components/AppShell";
 import Icon from "@/components/Icon";
 import { PLANS } from "@/lib/data";
+import { PAYMENTS_CTA, PAYMENTS_ENABLED, PAYMENTS_NOTE } from "@/lib/config";
 
 const INVOICES = [
   { id: "VN-2026-0412", date: "12/12/2026", plan: "Creator", amount: 1499, status: "Paid" },
@@ -19,11 +20,28 @@ export default function BillingPage() {
       title="Billing"
       subtitle="Aapka plan, character usage aur invoices. Sab kuch ek jagah — koi auto-renew nahi."
       action={
-        <span className="pill pill-green" style={{ height: 30 }}>
-          <Icon name="shield" size={13} /> Payment secure
+        <span
+          className={`pill ${PAYMENTS_ENABLED ? "pill-green" : ""}`}
+          style={{ height: 30 }}
+          title={PAYMENTS_ENABLED ? undefined : PAYMENTS_NOTE}
+        >
+          <Icon name="shield" size={13} /> {PAYMENTS_ENABLED ? "Payment secure" : "Payments off"}
         </span>
       }
     >
+      {!PAYMENTS_ENABLED && (
+        <div
+          className="card row gap-12"
+          style={{ borderColor: "rgba(255,184,107,0.4)", background: "rgba(255,184,107,0.08)", alignItems: "flex-start" }}
+        >
+          <Icon name="info" size={17} style={{ color: "var(--amber)", flex: "0 0 auto", marginTop: 2 }} />
+          <div>
+            <b style={{ fontSize: 14 }}>Payments active nahi hain</b>
+            <p className="small" style={{ margin: "4px 0 0" }}>{PAYMENTS_NOTE}</p>
+          </div>
+        </div>
+      )}
+
       <div className="grid g-2">
         <div className="card stack gap-16">
           <div className="row" style={{ justifyContent: "space-between" }}>
@@ -61,8 +79,16 @@ export default function BillingPage() {
           </div>
 
           <div className="row gap-8" style={{ flexWrap: "wrap" }}>
-            <button className="btn btn-primary">Upgrade to Studio</button>
-            <button className="btn">Manage seats</button>
+            {PAYMENTS_ENABLED ? (
+              <>
+                <button className="btn btn-primary">Upgrade to Studio</button>
+                <button className="btn">Manage seats</button>
+              </>
+            ) : (
+              <button className="btn btn-primary" disabled title={PAYMENTS_NOTE}>
+                <Icon name="clock" size={14} /> {PAYMENTS_CTA}
+              </button>
+            )}
           </div>
         </div>
 
@@ -86,7 +112,7 @@ export default function BillingPage() {
             <button className="icon-btn" aria-label="Remove card"><Icon name="trash" size={13} /></button>
           </div>
 
-          <button className="btn btn-block">
+          <button className="btn btn-block" disabled={!PAYMENTS_ENABLED}>
             <Icon name="card" size={15} /> Naya payment method jodiye
           </button>
 
@@ -137,9 +163,9 @@ export default function BillingPage() {
               <button
                 className={`btn btn-sm btn-block ${p.id === "creator" ? "" : "btn-primary"}`}
                 style={{ marginTop: 12 }}
-                disabled={p.id === "creator"}
+                disabled={p.id === "creator" || !PAYMENTS_ENABLED}
               >
-                {p.id === "creator" ? "Active plan" : "Choose"}
+                {p.id === "creator" ? "Active plan" : PAYMENTS_ENABLED ? "Choose" : "Coming soon"}
               </button>
             </div>
           ))}

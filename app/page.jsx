@@ -7,6 +7,7 @@ import VoicePreviewGrid from "@/components/VoicePreviewGrid";
 import Faq from "@/components/Faq";
 import Icon from "@/components/Icon";
 import { FEATURES, FAQS, LANGUAGES, PLANS, TESTIMONIALS, VOICES } from "@/lib/data";
+import { PAYMENTS_CTA, PAYMENTS_ENABLED, PAYMENTS_NOTE } from "@/lib/config";
 
 const STATS = [
   ["200+", "Lifelike voices"],
@@ -326,19 +327,32 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                <Link
-                  href={`/signup?plan=${p.id}`}
-                  className={`btn ${p.popular ? "btn-primary" : ""} btn-block`}
-                  style={{ marginTop: "auto" }}
-                >
-                  {p.name} chuniye
-                </Link>
+                {PAYMENTS_ENABLED ? (
+                  <Link
+                    href={`/signup?plan=${p.id}`}
+                    className={`btn ${p.popular ? "btn-primary" : ""} btn-block`}
+                    style={{ marginTop: "auto" }}
+                  >
+                    {p.name} chuniye
+                  </Link>
+                ) : (
+                  <button
+                    className="btn btn-block"
+                    style={{ marginTop: "auto" }}
+                    disabled
+                    title={PAYMENTS_NOTE}
+                  >
+                    <Icon name="clock" size={14} /> {PAYMENTS_CTA}
+                  </button>
+                )}
               </div>
             ))}
           </div>
 
           <p className="small center" style={{ marginTop: 22 }}>
-            Prices in INR · GST included · 7-day refund on unused characters
+            {PAYMENTS_ENABLED
+              ? "Prices in INR · GST included · 7-day refund on unused characters"
+              : PAYMENTS_NOTE}
           </p>
         </div>
       </section>

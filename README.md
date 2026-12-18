@@ -88,6 +88,14 @@ All in `app/globals.css` under `:root` — colours (`--brand`, `--brand-2`, `--a
 the gradient (`--grad`), radii, shadows and type scale. Change those variables to
 re-skin the whole product.
 
+## Payments are OFF
+
+`lib/config.js` has `PAYMENTS_ENABLED = false`. With it off, no gateway is wired, no
+checkout runs and nothing can be charged: the plan buttons on the landing page and
+`/pricing` are disabled and read "Payment coming soon", the billing screen shows a
+notice, and its payment/upgrade actions are disabled. Set the flag to `true` after
+connecting Razorpay / Cashfree / Stripe and wiring `createOrder` — the buttons come back.
+
 ## Notes
 
 - Fonts are the system stack (no external font requests, no layout shift). Drop in a
